@@ -23,7 +23,7 @@ header b{font-weight:800;font-size:18px;letter-spacing:.02em}
 header b span{color:var(--brand)}
 header small{font-size:13px;color:#6b6b78}
 </style>
-<header><b><span>321</span> ライバーガイド</b><small>右開き・全16ページ</small></header>
+<header><b><span>321</span> ライバーガイド</b><small>右開き・全15ページ</small></header>
 
 <style>
 main{flex:1;position:relative;background:var(--soft)}
@@ -37,12 +37,10 @@ main{flex:1;position:relative;background:var(--soft)}
 .line{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 32px;border-radius:999px;background:#06c755;color:#fff;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 6px 18px rgba(6,199,85,.35)}
 .line:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .line svg{width:28px;height:28px}
-#float{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;transition:opacity .3s}
-#float.off{opacity:0;pointer-events:none}
 #hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(42,42,51,.88);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 #hint.off{opacity:0}
 </style>
-<main><div id="rail" aria-label="冊子のページ"></div><div id="hint">→ 右へスワイプしてめくります</div><a id="float" class="line off" href="https://liff.line.me/2002363483-VqGOv5m2/landing?follow=%40234pcbne&amp;lp=SSXcrz&amp;liff_id=2002363483-VqGOv5m2">LINEで気軽に登録・相談</a></main>
+<main><div id="rail" aria-label="冊子のページ"></div><div id="hint">→ 右へスワイプしてめくります</div></main>
 <template id="endtpl"><div class="pg end">
   <h2>読んでくれて<br>ありがとう！</h2>
   <p>気になったら、まずはLINEで気軽に話してみてね</p>
@@ -59,7 +57,7 @@ footer button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <footer>
   <button id="next">← 次へ</button>
-  <div id="count">1 / 16</div>
+  <div id="count">1 / 15</div>
   <button id="prev">前へ →</button>
 </footer>
 
@@ -68,10 +66,9 @@ footer button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 const rail=document.getElementById('rail'),cnt=document.getElementById('count'),
  nx=document.getElementById('next'),pv=document.getElementById('prev'),hint=document.getElementById('hint');
 const pad=n=>String(n).padStart(2,'0');
-const single=Array.from({length:16},(_,i)=>({src:`/guide/img/p${pad(i+1)}.jpg`,label:`${i+1}`}));
+const single=Array.from({length:15},(_,i)=>({src:`/guide/img/p${pad(i+1)}.jpg`,label:`${i+1}`}));
 const spread=[{src:'/guide/img/p01.jpg',label:'表紙'},
- ...[2,4,6,8,10,12,14].map(n=>({src:`/guide/img/spread${pad(n)}.jpg`,label:`${n}–${n+1}`})),
- {src:'/guide/img/p16.jpg',label:'裏表紙'}];
+ ...[2,4,6,8,10,12,14].map(n=>({src:`/guide/img/spread${pad(n)}.jpg`,label:`${n}–${n+1}`}))];
 const wide=matchMedia('(min-width:900px) and (orientation:landscape)');
 let items=[],cur=0;
 function render(keep){
@@ -88,10 +85,8 @@ function go(i,smooth=true){
 function set(i){
   cur=i;
   const l=items[i].label;
-  cnt.textContent=/表紙|おわり/.test(l)?l:`${l} / 16`;
+  cnt.textContent=/表紙|おわり/.test(l)?l:`${l} / 15`;
   pv.disabled=i===0;nx.disabled=i===items.length-1;
-  // 裏表紙まで来たらLINEボタンを出す（最後のページには大きいボタンがあるので隠す）
-  document.getElementById('float').classList.toggle('off',i!==items.length-2);
 }
 let t;
 rail.addEventListener('scroll',()=>{
@@ -115,7 +110,7 @@ rail.addEventListener('click',e=>{
 wide.addEventListener('change',()=>{
   // 表示モードが変わったら、だいたい同じページに合わせる
   const last=items.length-1;
-  const pageNo=cur===last?99:wide.matches?Math.ceil(cur/2):(cur===0?0:cur===spread.length-1?15:cur*2-1);
+  const pageNo=cur===last?99:wide.matches?Math.ceil(cur/2):(cur===0?0:cur*2-1);
   render(pageNo);
 });
 setTimeout(()=>hint.classList.add('off'),5000);
